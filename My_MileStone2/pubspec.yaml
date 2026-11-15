@@ -1,0 +1,10 @@
+name: shopkeeper_lite
+description: Model and service layer for the ShopKeeper Lite offline POS app.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.24.9
