@@ -1,10 +1,5 @@
 import 'sale_item.dart';
 
-/// A completed transaction.
-///
-/// This is a "composition" relationship -- the [SaleItem]s in [items]
-/// belong to this Sale and have no independent existence outside it
-/// (unlike the Products they reference, which do).
 class Sale {
   final String id;
   final DateTime dateTime;
@@ -20,28 +15,32 @@ class Sale {
     if (items.isEmpty) {
       throw StateError('A sale must contain at least one item.');
     }
+
     if (discountPercent < 0 || discountPercent > 100) {
-      throw ArgumentError('Discount percent must be between 0 and 100.');
+      throw ArgumentError(
+        'Discount must be between 0 and 100.',
+      );
     }
   }
 
-  double get subtotal => items.fold(0.0, (sum, item) => sum + item.subtotal);
+  // Calculate subtotal
+double get subtotal {
+  double total = 0.00;
 
-  double get discountAmount => subtotal * (discountPercent / 100);
+  for (SaleItem item in items) {
+    total += item.subtotal;
+  }
 
-  double get total => subtotal - discountAmount;
+  return total;
+}
 
-  int get itemCount => items.fold(0, (sum, item) => sum + item.quantity);
+  // Calculate discount
+  double get discountAmount {
+    return subtotal * (discountPercent / 100);
+  }
 
-  /// Profit = revenue minus cost price for every unit sold, minus discount.
-  double get profit =>
-      items.fold(
-        0.0,
-        (sum, item) =>
-            sum + (item.unitPrice - item.product.costPrice) * item.quantity,
-      ) -
-      discountAmount;
-
-  @override
-  String toString() => 'Sale($id, total: \$${total.toStringAsFixed(2)})';
+  // Calculate final total
+  double get total {
+    return subtotal - discountAmount;
+  }
 }

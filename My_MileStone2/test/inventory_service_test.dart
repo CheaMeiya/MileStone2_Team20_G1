@@ -6,10 +6,8 @@ Product sampleProduct({String id = 'P1', int stock = 10, int minStock = 5}) {
   return Product(
     id: id,
     name: 'Coca-Cola 330ml',
-    barcode: '8850999',
     category: 'Drinks',
-    costPrice: 0.35,
-    sellPrice: 0.60,
+    Price: 0.60,
     stock: stock,
     minStock: minStock,
   );

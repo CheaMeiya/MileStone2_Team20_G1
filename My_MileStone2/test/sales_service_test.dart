@@ -6,10 +6,8 @@ import 'package:shopkeeper_lite/service/sales_service.dart';
 Product cocaCola({int stock = 10}) => Product(
       id: 'P1',
       name: 'Coca-Cola 330ml',
-      barcode: '8850999',
       category: 'Drinks',
-      costPrice: 0.35,
-      sellPrice: 0.60,
+      Price: 0.60,
       stock: stock,
       minStock: 5,
     );
@@ -32,7 +30,6 @@ void main() {
 
       expect(inventory.findById('P1').stock, 7);
       expect(sale.total, closeTo(1.80, 0.001));
-      expect(sale.itemCount, 3);
     });
 
     test(
@@ -75,7 +72,6 @@ void main() {
 
       expect(report.transactionCount, 2);
       expect(report.totalSales, closeTo(1.80, 0.001));
-      expect(report.bestSellerProductId, 'P1');
     });
   });
 }
