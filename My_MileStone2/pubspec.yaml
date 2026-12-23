@@ -1,10 +1,15 @@
 name: shopkeeper_lite
-description: Model and service layer for the ShopKeeper Lite offline POS app.
-version: 1.0.0
+description: ShopKeeper Lite offline inventory and point of sale Flutter app.
 publish_to: none
-
+version: 1.0.0+1
 environment:
-  sdk: '>=3.0.0 <4.0.0'
-
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   test: ^1.24.9
+flutter:
+  uses-material-design: true

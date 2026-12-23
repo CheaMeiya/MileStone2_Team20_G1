@@ -110,10 +110,7 @@ class InventoryService {
     product.increaseStock(quantity);
   }
 
-  // Get low-stock products
-  List<Product> getLowStockProducts() {
-    return products.where((product) {
-      return product.isLowStock;
-    }).toList();
-  }
+  // Dynamic low-stock products are calculated by SalesService because it
+  // needs the sales history for each product. See SalesService.getLowStockProducts().
+
 }

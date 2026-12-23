@@ -1,7 +1,7 @@
 import 'package:test/test.dart';
 import 'package:shopkeeper_lite/model/product.dart';
-import 'package:shopkeeper_lite/service/inventory_service.dart';
-import 'package:shopkeeper_lite/service/sales_service.dart';
+import 'package:shopkeeper_lite/services/inventory_service.dart';
+import 'package:shopkeeper_lite/services/sales_service.dart';
 
 Product cocaCola({int stock = 10}) => Product(
       id: 'P1',
@@ -52,7 +52,7 @@ void main() {
     });
 
     test('Invalid: processing a sale with an empty cart throws', () {
-      expect(() => sales.processSale({}), throwsStateError);
+      expect(() => sales.processSale({}), throwsArgumentError);
     });
 
     test('Normal: a discount lowers the total but not the subtotal', () {
